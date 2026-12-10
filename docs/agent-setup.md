@@ -1,15 +1,17 @@
 # Agent 接入指南
 
-## 先让 Agent 读取项目
+## 把项目链接发给 Agent
 
-用桌面端、本地终端或 IDE 打开本仓库。给 Agent 一条指令：「读取 `skills/qingdao-appointment/SKILL.md`，按里面的流程帮我查号。」这个路径可用于四款工具，即使客户端未自动识别 Skill，也可以当普通 Markdown 读取。
+发给 Agent：「请打开 https://github.com/gene-ray/qingdao-appointment-assistant ，读取项目里的挂号技能，帮我查青岛医院的号。」
+
+如果客户端读不到项目链接，下载或克隆仓库，把目录交给 Agent，请它直接读取 [挂号技能](../skills/qingdao-appointment/SKILL.md)，或把该文件作为附件发给它。查号和预约还需要浏览器能访问并操作健康青岛。
 
 | 工具 | 如何开启浏览器 |
 | --- | --- |
 | Codex | 桌面端可用时启用浏览器工具。CLI 或无内置浏览器的环境可按下文连接 Playwright MCP。Codex 可读取根目录的 `AGENTS.md`。 |
 | Claude Code | 使用 [Claude in Chrome](https://code.claude.com/docs/en/chrome) 的会话可用 `/chrome` 连接浏览器。也可使用下文的 MCP 命令。根目录的 `CLAUDE.md` 会导入项目入口。 |
 | WorkBuddy | 支持浏览器操控的版本可按[官方说明](https://cloud.tencent.com/document/product/1831/134400)启用。也可以在连接器设置中添加下文的 MCP 配置并启用。 |
-| TRAE | 在 Agent 的 MCP 设置中手动添加下文配置，并为当前 Agent 启用浏览器工具。操作位置参见 [TRAE MCP 文档](https://docs.trae.ai/ide/model-context-protocol)。 |
+| 豆包工作 | 在支持浏览器操作的会话中发项目链接和挂号需求。需要登录时，接手该浏览器页面，完成后让豆包工作继续。浏览器操作与接管能力见[官方介绍](https://www.bytedance.com/newsroom/introducing-doubao-work?locale=zh)。 |
 
 这些是接入方法。请先通过模拟页确认你的客户端可以打开网页、点击按钮并读取状态。普通联网搜索能力只能看公开内容。使用本地模拟时，Agent 的浏览器需要能访问同一台机器上的本地端口。
 
@@ -29,7 +31,7 @@ Claude Code：
 claude mcp add qingdao-browser -- npx -y @playwright/mcp@latest
 ```
 
-WorkBuddy、TRAE 的手动配置入口可使用下面的模板。合并到已有的 `mcpServers` 中，保留已装的连接器。
+WorkBuddy 的连接器手动配置可使用下面的模板。合并到已有的 `mcpServers` 中，保留已装的连接器。
 
 ```json
 {
