@@ -3,10 +3,11 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "面向青岛就医场景的预约确认页检查、被动诊断与离线测试",
+  "description": "让常见 AI Agent 协助查询青岛医院号源、核对并预约门诊",
   "license": "MIT",
   "scripts": {
-    "test": "node test-booking-guard.mjs"
+    "test": "node test-booking-guard.mjs",
+    "demo": "node demo/server.mjs"
   },
   "engines": {
     "node": ">=20"
