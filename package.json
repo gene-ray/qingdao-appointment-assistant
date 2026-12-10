@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "让常见 AI Agent 协助查询青岛医院号源、核对并预约门诊",
+  "description": "让常见 AI Agent 协助查询青岛医院号源、核对预约信息与查询官方记录",
   "license": "MIT",
   "scripts": {
     "test": "node --test test-booking-guard.mjs demo/server.test.mjs",
