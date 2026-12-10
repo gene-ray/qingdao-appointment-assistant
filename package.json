@@ -1,0 +1,14 @@
+{
+  "name": "qingdao-appointment-assistant",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "面向青岛就医场景的预约确认页检查、被动诊断与离线测试",
+  "license": "MIT",
+  "scripts": {
+    "test": "node test-booking-guard.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
