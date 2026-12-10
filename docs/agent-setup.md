@@ -16,8 +16,8 @@
 | Claude Code | 使用 [Claude in Chrome](https://code.claude.com/docs/en/chrome) 的会话可用 `/chrome` 连接浏览器。也可使用下文的 MCP 命令。根目录的 `CLAUDE.md` 会导入项目入口。 |
 | WorkBuddy | 支持浏览器操控的版本可按[官方说明](https://cloud.tencent.com/document/product/1831/134400)启用。也可以在连接器设置中添加下文的 MCP 配置并启用。 |
 | 豆包工作 | 在支持浏览器操作的会话中发项目链接和挂号需求。需要登录时，接手该浏览器页面，完成后让豆包工作继续。浏览器操作与接管能力见[官方介绍](https://www.bytedance.com/newsroom/introducing-doubao-work?locale=zh)。 |
-| ChatGPT Agent（智能体模式） | 在有云浏览器的智能体模式里发送项目链接。通过接管功能完成登录和提交。云浏览器能否访问医院入口取决于站点规则与当前环境。见[云浏览器说明](https://help.openai.com/en/articles/20001280-using-cloud-browser-in-chatgpt)。 |
-| OpenClaw | 启用浏览器工具，使用能显示窗口的专用浏览器配置。登录与提交由用户在该浏览器完成。见[手动登录说明](https://docs.openclaw.ai/tools/browser-login)与[浏览器接管说明](https://docs.openclaw.ai/tools/browser/profiles)。 |
+| ChatGPT Agent（智能体模式） | 在有云浏览器的智能体模式里发送项目链接。通过接管功能完成登录和验证。云浏览器能否访问医院入口取决于站点规则与当前环境。见[云浏览器说明](https://help.openai.com/en/articles/20001280-using-cloud-browser-in-chatgpt)。 |
+| OpenClaw | 启用浏览器工具，使用能显示窗口的专用浏览器配置。登录和验证由用户在该浏览器完成。见[手动登录说明](https://docs.openclaw.ai/tools/browser-login)与[浏览器接管说明](https://docs.openclaw.ai/tools/browser/profiles)。 |
 
 ## 可通过 Playwright MCP 接入的其他客户端
 
@@ -76,4 +76,4 @@ WorkBuddy 和上面标注「通用配置」的客户端可参考下面的模板�
 
 在同一个 Agent 浏览器会话打开健康青岛。遇到登录或验证先接手，完成后让 Agent 从当前页面继续。如果浏览器只提供后台或无头模式，改用当前客户端支持的可交互浏览器。无需把密码、验证码或 Cookie 交给 Agent。
 
-正式使用前核对健康青岛现行规则及目标医院支持范围。Agent 协助查号和核对预约信息。任何会创建真实预约、待支付订单、候补或占号的操作，都由你在官方页面亲自完成。提交后让 Agent 回查订单，只有官方预约记录显示有效才算成功。本地模拟中，Agent 可以提交模拟订单。
+正式使用前核对健康青岛现行规则及目标医院支持范围。平台规则允许且你已明确授权时，Agent 可以通过官方页面提交一单普通预约，并回查订单。平台规则禁止代操作或权限不明确时，由你本人提交。验证码、协议与付款由你本人处理。只有官方预约记录显示有效才算成功。本地模拟中，Agent 可以提交模拟订单。

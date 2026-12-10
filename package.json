@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "帮你查青岛医院的号，看看哪个时间能约、挂号费多少。你自己挂号，挂完还能帮你查结果。",
+  "description": "帮你查青岛医院的号，看看哪个时间能约、挂号费多少。你同意后可以帮你预约一单，再查挂号结果。",
   "license": "MIT",
   "scripts": {
     "test": "node --test test-booking-guard.mjs demo/server.test.mjs",
