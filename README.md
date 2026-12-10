@@ -6,7 +6,9 @@
 https://github.com/gene-ray/qingdao-appointment-assistant
 ```
 
-用 **豆包工作、Codex、Claude Code 或 WorkBuddy** 都可以按这个方式开始。你可以把下面这段整句发过去，把医院、科室、日期和预算换成自己的需求：
+常见选择有 **豆包工作、WorkBuddy、Codex、Claude Code、ChatGPT Agent 和 OpenClaw**。用 **Cursor、VS Code + GitHub Copilot、Windsurf、Qoder 或腾讯云 CodeBuddy** 等工具，也可以按[接入指南](docs/agent-setup.md)连接浏览器。
+
+把下面这段发给你的 Agent，再把医院、科室、日期和预算换成自己的需求：
 
 > 请打开 https://github.com/gene-ray/qingdao-appointment-assistant ，按仓库里的挂号技能，帮我查青岛市中医医院本部全科门诊未来 7 天的号，挂号费不超过 200 元，到院支付。找到合适的时段后告诉我日期、时间和费用，我来提交预约。
 
@@ -20,7 +22,7 @@ Agent 会在健康青岛的官方页面协助查号，帮你核对就诊人、�
 
 ## 支持范围
 
-共享技能涵盖查号、预约条件核对、本人提交和结果回查。请遵守健康青岛与目标医院的使用规则。当前提供四款 Agent 的接入方法，真实医院流程尚未逐款验收。可查范围取决于登录状态、医院开放的预约渠道和页面实际显示的号源。
+共享技能涵盖查号、预约条件核对、本人提交和结果回查。请遵守健康青岛与目标医院的使用规则。[接入指南](docs/agent-setup.md)列出了 19 款客户端的浏览器接入方式。真实医院流程尚未逐款验收。可查范围取决于登录状态、医院开放的预约渠道和页面实际显示的号源。
 
 诊断模块 `booking-guard.mjs` 面向支持浏览器 DOM 和 CDP 的执行环境，可辅助判断按钮状态、遮罩、具体时段和到院支付。待支付、提交结果不明、空时段和有效预约分别处理。详情见[安全与隐私说明](SECURITY.md)与[贡献指南](CONTRIBUTING.md)。
 
