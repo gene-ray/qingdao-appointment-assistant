@@ -1,6 +1,6 @@
 # 青岛预约挂号助手
 
-**复制这个项目链接发给你的 Agent，再告诉它你想挂什么号。**
+**复制这个项目链接发给你的 Agent，告诉它你想挂什么号，并请它找到合适的号后帮你提交。**
 
 ```text
 https://github.com/gene-ray/qingdao-appointment-assistant
@@ -12,9 +12,9 @@ https://github.com/gene-ray/qingdao-appointment-assistant
 
 > 请打开 https://github.com/gene-ray/qingdao-appointment-assistant ，按仓库里的挂号技能，帮我查青岛市中医医院本部全科门诊未来 7 天的号，挂号费不超过 200 元，到院支付。找到符合条件的时段，请帮我提交一单，挂完告诉我结果。
 
-Agent 会在健康青岛的官方页面协助查号，帮你核对就诊人、时段、费用和支付方式。**平台允许且你明确授权后，Agent 可以帮你提交一单。**提交后会回查官方记录，确认是否预约成功。
+在平台允许的情况下，上面那句「找到符合条件的时段，请帮我提交一单」就已授权。Agent 会在健康青岛查号，核对就诊人、具体时段、费用和支付方式，符合要求就直接提交一单，再回查官方预约记录。**你不用自己点「确认预约」，也不用再确认一次。**
 
-实际查号和预约需要 Agent 能操作浏览器。遇到登录、验证码或在线付款，在官方页面由你本人接手。如果 Agent 只能看到首页，把[挂号技能文件](skills/qingdao-appointment/SKILL.md)直接发给它。浏览器连接方法见[接入指南](docs/agent-setup.md)。
+实际查号和预约需要 Agent 能操作浏览器。遇到必须本人完成的登录、验证、协议确认或在线付款，在官方页面处理，完成后让 Agent 继续。如果 Agent 只能看到首页，把[挂号技能文件](skills/qingdao-appointment/SKILL.md)直接发给它。浏览器连接方法见[接入指南](docs/agent-setup.md)。
 
 ## 想先试一下？
 
