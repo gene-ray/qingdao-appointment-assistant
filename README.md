@@ -8,15 +8,15 @@ https://github.com/gene-ray/qingdao-appointment-assistant
 
 用 **豆包工作、Codex、Claude Code 或 WorkBuddy** 都可以按这个方式开始。你可以把下面这段整句发过去，把医院、科室、日期和预算换成自己的需求：
 
-> 请打开 https://github.com/gene-ray/qingdao-appointment-assistant ，按项目里的挂号技能，帮我查青岛市中医医院本部全科门诊未来 7 天的号，挂号费不超过 200 元，到院支付。找到合适的时段先告诉我，我确认后再预约一单。
+> 请打开 https://github.com/gene-ray/qingdao-appointment-assistant ，先打开仓库里的 skills/qingdao-appointment/SKILL.md，再按里面的步骤，帮我查青岛市中医医院本部全科门诊未来 7 天的号，挂号费不超过 200 元，到院支付。找到合适的时段先告诉我，我确认后再预约一单。
 
 Agent 会在健康青岛的官方页面查号，告诉你可选时段和费用。你授权后，它可以提交一单，并回到官方记录核实是否预约成功。
 
-实际查号和预约需要 Agent 能操作浏览器。遇到登录、验证码或在线付款，在官方页面由你本人接手。如果 Agent 打不开链接或不能操作网页，按[接入指南](docs/agent-setup.md)处理。
+实际查号和预约需要 Agent 能操作浏览器。遇到登录、验证码或在线付款，在官方页面由你本人接手。如果 Agent 只能看到首页，把[挂号技能文件](skills/qingdao-appointment/SKILL.md)直接发给它。浏览器连接方法见[接入指南](docs/agent-setup.md)。
 
 ## 想先试一下？
 
-在 Agent 里打开项目目录，让它运行 `npm run demo`，试一遍选时段、提交和核对订单。模拟仅在本机运行，使用虚构数据，需要 Node.js 20 或更新版本。开发者可用 `npm test` 检查预约校验与诊断逻辑。
+在 Agent 里打开项目目录，让它运行 `npm run demo`，试一遍选时段、提交和核对订单。模拟仅在本机运行，使用虚构数据，需要 Node.js 20 或更新版本。重启模拟服务即可重新体验。开发者可用 `npm test` 验证校验、诊断和模拟预约。
 
 ## 支持范围
 

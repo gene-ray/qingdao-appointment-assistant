@@ -6,7 +6,7 @@
   "description": "让常见 AI Agent 协助查询青岛医院号源、核对并预约门诊",
   "license": "MIT",
   "scripts": {
-    "test": "node test-booking-guard.mjs",
+    "test": "node --test test-booking-guard.mjs demo/server.test.mjs",
     "demo": "node demo/server.mjs"
   },
   "engines": {

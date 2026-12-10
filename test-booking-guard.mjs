@@ -114,3 +114,31 @@ const safeException = await collectDiagnostics({...session, events: [], requests
 assert.equal(/PRIVATE_PERSON|private@example/.test(JSON.stringify(safeException)), false);
 assert.equal(result.events[1].message, undefined);
 console.log('Public diagnostics omit free-form messages and exception descriptions.');
+
+const malformedRow = { path: sourcePath };
+const malformed = await collectDiagnostics({
+  ...delayedSession,
+  requests: new Map([['delayed', { path: sourcePath }]]),
+  pendingResponses: new Map([['delayed', malformedRow]]),
+  events: [malformedRow],
+  complete: true,
+  cdp: {
+    async readEvents() { return delayedBatch; },
+    async send() {
+      return { body: JSON.stringify({
+        success: true, resultCode: [100],
+        data: { needSource: { name: 'PRIVATE_PERSON' }, sourceList: { length: 0 } },
+      }) };
+    },
+  },
+});
+assert.doesNotMatch(JSON.stringify(malformed), /PRIVATE_PERSON/);
+assert.equal(malformedRow.needSource, undefined);
+assert.equal(malformedRow.sourceCount, undefined);
+assert.equal(malformedRow.resultCode, undefined);
+
+delayedBatch = { cursor: 4, hasMore: false, events: [
+  { method: 'Network.loadingFailed', params: { requestId: 'delayed' } }
+] };
+const failure = await collectDiagnostics(delayedSession);
+assert.equal(failure.complete, false);

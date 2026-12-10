@@ -94,15 +94,27 @@ export async function collectDiagnostics(session) {
           const raw = body.base64Encoded ? Buffer.from(body.body, 'base64').toString('utf8') : body.body;
           const parsed = JSON.parse(raw.slice(raw.indexOf('{'), raw.lastIndexOf('}') + 1));
           row.success = typeof parsed.success === 'boolean' ? parsed.success : undefined;
-          row.resultCode = /^(?:[0-9]{1,5}|TEST)$/.test(String(parsed.resultCode)) ? parsed.resultCode : undefined;
+          const code = parsed.resultCode;
+          if ((typeof code === 'string' || typeof code === 'number') && /^(?:[0-9]{1,5}|TEST)$/.test(String(code))) {
+            row.resultCode = code;
+          }
           // Free-form server messages are intentionally excluded from public diagnostics.
           // Never retain full data, patient identifiers, headers, or request bodies.
-          if (path === CHECK) { row.needUpdate = parsed.data?.needUpdate; row.needAdd = parsed.data?.needAdd; }
-          if (path === SOURCE) { row.needSource = parsed.data?.needSource; row.sourceCount = parsed.data?.sourceList?.length; }
+          if (path === CHECK) {
+            const { needUpdate, needAdd } = parsed.data ?? {};
+            if (typeof needUpdate === 'boolean') row.needUpdate = needUpdate;
+            if (typeof needAdd === 'boolean') row.needAdd = needAdd;
+          }
+          if (path === SOURCE && row.success === true) {
+            const { needSource, sourceList } = parsed.data ?? {};
+            if (typeof needSource === 'boolean') row.needSource = needSource;
+            if (Array.isArray(sourceList)) row.sourceCount = sourceList.length;
+          }
           if (path === SCHEDULE) row.schedules = summarizeSchedules(parsed.data);
         } catch { row.bodyUnavailable = true; session.complete = false; }
         session.pendingResponses.delete(p.requestId);
       } else if (event.method === 'Network.loadingFailed' && session.requests.has(p.requestId)) {
+        session.complete = false;
         const pending = session.pendingResponses.get(p.requestId);
         if (pending) { delete pending.bodyPending; pending.bodyUnavailable = true; }
         session.pendingResponses.delete(p.requestId);

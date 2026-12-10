@@ -2,9 +2,9 @@
 
 ## 把项目链接发给 Agent
 
-发给 Agent：「请打开 https://github.com/gene-ray/qingdao-appointment-assistant ，读取项目里的挂号技能，帮我查青岛医院的号。」
+发给 Agent：「请打开 https://github.com/gene-ray/qingdao-appointment-assistant ，先打开仓库里的 skills/qingdao-appointment/SKILL.md，再按步骤，帮我查青岛医院的号。」
 
-如果客户端读不到项目链接，下载或克隆仓库，把目录交给 Agent，请它直接读取 [挂号技能](../skills/qingdao-appointment/SKILL.md)，或把该文件作为附件发给它。查号和预约还需要浏览器能访问并操作健康青岛。
+如果客户端读不到项目链接或只能看到首页，下载或克隆仓库，把目录交给 Agent，请它直接读取 [挂号技能](../skills/qingdao-appointment/SKILL.md)，或把该文件作为附件发给它。查号和预约还需要浏览器能访问并操作健康青岛。
 
 | 工具 | 如何开启浏览器 |
 | --- | --- |
